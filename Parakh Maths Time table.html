@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ધોરણ 6 થી 8 ગણિત પરખ પેડાગોજી આધારિત તાલીમ</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #0f766e;
+            --accent: #f59e0b;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #d1d5db;
+            --error-color: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Gujarati', 'Shruti', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #eef2ff;
+            background-image:
+                radial-gradient(at 12% 18%, rgba(37, 99, 235, 0.20) 0px, transparent 52%),
+                radial-gradient(at 88% 12%, rgba(15, 118, 110, 0.18) 0px, transparent 50%),
+                radial-gradient(at 82% 88%, rgba(245, 158, 11, 0.18) 0px, transparent 52%),
+                radial-gradient(at 18% 85%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+                linear-gradient(160deg, #f8fafc 0%, #e0e7ff 55%, #ccfbf1 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-main);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 960px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.12);
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+            color: white;
+            padding: 28px 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent), #10b981, var(--accent));
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .header h1 {
+            font-size: 1.7rem;
+            line-height: 1.4;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label.main-label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        select, input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            background-color: #f9fafb;
+            transition: all 0.25s ease;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--primary-light);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .experts-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 10px;
+            margin-bottom: 28px;
+        }
+
+        .expert-card {
+            background: #f8fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 18px 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .expert-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+            border-color: #cbd5e1;
+        }
+
+        .expert-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .expert-badge {
+            background: var(--secondary);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .sub-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            padding: 13px 28px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(30, 58, 138, 0.22);
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: var(--text-main);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #cbd5e1;
+            box-shadow: none;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+        }
+
+        .btn-pdf:hover:not(:disabled) {
+            box-shadow: 0 12px 22px rgba(15, 118, 110, 0.35);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+        }
+
+        .btn-whatsapp:hover:not(:disabled) {
+            box-shadow: 0 12px 22px rgba(22, 163, 74, 0.35);
+        }
+
+        .error-msg {
+            color: var(--error-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 16px;
+            display: none;
+            background: #fef2f2;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #fecaca;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .schedule-heading-box {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px dashed #cbd5e1;
+        }
+
+        .schedule-heading-box h2 {
+            font-size: 1.65rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .day-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary) 0%, #14b8a6 100%);
+            color: white;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-top: 4px;
+        }
+
+        .district-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 10px 16px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hint-bar {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 14px;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 660px;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+            color: white;
+            padding: 14px 14px;
+            text-align: left;
+            font-size: 1.02rem;
+            font-weight: 700;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .schedule-table th:last-child {
+            border-right: none;
+        }
+
+        .schedule-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            vertical-align: middle;
+            font-size: 0.96rem;
+        }
+
+        .schedule-table td:last-child {
+            border-right: none;
+        }
+
+        .schedule-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .session-cell {
+            background: #f0fdfa;
+            color: var(--secondary);
+            font-weight: 700;
+            text-align: center;
+            font-size: 1.05rem;
+            width: 13%;
+        }
+
+        .time-cell {
+            font-weight: 600;
+            color: #334155;
+            white-space: nowrap;
+            width: 16%;
+        }
+
+        .title-cell {
+            font-weight: 600;
+            color: var(--text-main);
+            width: 39%;
+        }
+
+        .expert-check-cell {
+            width: 32%;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #1e293b;
+            transition: background 0.15s ease, border-color 0.15s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #eff6ff;
+            border-color: #60a5fa;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #1e3a8a;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .status-msg {
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.96rem;
+            display: none;
+        }
+
+        .status-msg.info {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            display: block;
+        }
+
+        .status-msg.success {
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+            display: block;
+        }
+
+        .status-msg.error {
+            background: #fef2f2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            display: block;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 18px;
+        }
+
+        /* =========================================================
+           OFFLINE 1-PAGE A4 PRINT STYLES (Backup if ever needed)
+           ========================================================= */
+        #printReport {
+            display: none;
+        }
+
+        @media print {
+            @page { size: A4 portrait; margin: 8mm; }
+            html, body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .container, .footer-note { display: none !important; }
+            #printReport { display: block !important; width: 100% !important; }
+            .a4-print-page {
+                border: 4px solid #1e3a8a;
+                border-radius: 10px;
+                padding: 14px 16px;
+                background: #ffffff;
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .pdf-banner {
+                background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #0f766e 100%) !important;
+                color: #ffffff !important;
+                padding: 12px 16px;
+                border-radius: 10px;
+                border-bottom: 5px solid #f59e0b;
+                text-align: center;
+                margin-bottom: 10px;
+            }
+            .pdf-banner-badge {
+                display: inline-block;
+                background: rgba(255, 255, 255, 0.22);
+                padding: 3px 14px;
+                border-radius: 999px;
+                font-size: 12px;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+            .pdf-banner h1 { font-size: 20px; font-weight: 800; margin-bottom: 6px; line-height: 1.25; }
+            .pdf-meta-row { display: flex; justify-content: center; gap: 12px; }
+            .pdf-pill {
+                background: #fef3c7 !important; color: #92400e !important;
+                font-size: 13.5px; font-weight: 800; padding: 3px 14px; border-radius: 999px; border: 1.5px solid #f59e0b;
+            }
+            .pdf-pill-white {
+                background: #ecfeff !important; color: #0f766e !important;
+                font-size: 13px; font-weight: 700; padding: 3px 14px; border-radius: 999px; border: 1.5px solid #2dd4bf;
+            }
+            .pdf-sec-title { font-size: 15px; font-weight: 800; padding: 5px 12px; border-radius: 6px; margin: 9px 0 5px; }
+            .pdf-sec-exp { background: #ccfbf1 !important; color: #065f46 !important; border-left: 6px solid #0d9488; }
+            .pdf-sec-d1 { background: #dbeafe !important; color: #1e3a8a !important; border-left: 6px solid #1d4ed8; }
+            .pdf-sec-d2 { background: #fef3c7 !important; color: #92400e !important; border-left: 6px solid #d97706; }
+            .pdf-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; background: #ffffff; table-layout: fixed; }
+            .pdf-table th { color: #ffffff !important; font-size: 13px; font-weight: 800; padding: 6px 8px; border: 1.2px solid #cbd5e1; text-align: left; }
+            .pdf-th-exp { background: #0f766e !important; }
+            .pdf-th-d1 { background: #1d4ed8 !important; }
+            .pdf-th-d2 { background: #b45309 !important; }
+            .pdf-table td { border: 1.2px solid #cbd5e1; padding: 6px 8px; font-size: 12.5px; line-height: 1.3; vertical-align: middle; word-wrap: break-word; }
+            .pdf-table tr.alt-row td { background: #f8fafc !important; }
+            .pdf-center { text-align: center; }
+            .pdf-bold { font-weight: 700; }
+            .pdf-nowrap { white-space: nowrap; }
+            .pdf-footer {
+                margin-top: 8px; padding: 6px 12px; background: #f1f5f9 !important;
+                border-top: 2px dashed #64748b; border-radius: 6px;
+                display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: #334155;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .input-row { grid-template-columns: 1fr; }
+            .content { padding: 18px; }
+            .header h1 { font-size: 1.35rem; }
+            .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="header-badge">ગુજરાત શૈક્ષણિક સંશોધન અને તાલીમ પરિષદ (GCERT)</div>
+            <h1>ધોરણ 6 થી 8 ગણિત પરખ પેડાગોજી આધારિત તાલીમ</h1>
+        </div>
+
+        <!-- સ્ક્રીન 1: જિલ્લા અને તજજ્ઞોની માહિતી -->
+        <div id="screen1" class="content screen active">
+            <div id="errorMsg" class="error-msg">કૃપા કરીને જિલ્લો પસંદ કરો અને ઓછામાં ઓછા એક તજજ્ઞની સાચી વિગત ભરો.</div>
+
+            <div class="form-group">
+                <label class="main-label" for="districtSelect">તમારો જિલ્લો પસંદ કરો</label>
+                <select id="districtSelect">
+                    <option value="">-- જિલ્લો પસંદ કરો --</option>
+                    <option value="અમદાવાદ (ગ્રામ્ય)">અમદાવાદ (ગ્રામ્ય)</option>
+                    <option value="અમદાવાદ (શહેર)">અમદાવાદ (શહેર)</option>
+                    <option value="અમરેલી">અમરેલી</option>
+                    <option value="આણંદ">આણંદ</option>
+                    <option value="અરવલ્લી">અરવલ્લી</option>
+                    <option value="બનાસકાંઠા">બનાસકાંઠા</option>
+                    <option value="ભરૂચ">ભરૂચ</option>
+                    <option value="ભાવનગર">ભાવનગર</option>
+                    <option value="બોટાદ">બોટાદ</option>
+                    <option value="છોટા ઉદેપુર">છોટા ઉદેપુર</option>
+                    <option value="દાહોદ">દાહોદ</option>
+                    <option value="ડાંગ">ડાંગ</option>
+                    <option value="દેવભૂમિ દ્વારકા">દેવભૂમિ દ્વારકા</option>
+                    <option value="ગાંધીનગર">ગાંધીનગર</option>
+                    <option value="ગીર સોમનાથ">ગીર સોમનાથ</option>
+                    <option value="જામનગર">જામનગર</option>
+                    <option value="જૂનાગઢ">જૂનાગઢ</option>
+                    <option value="કચ્છ">કચ્છ</option>
+                    <option value="ખેડા">ખેડા</option>
+                    <option value="મહીસાગર">મહીસાગર</option>
+                    <option value="મહેસાણા">મહેસાણા</option>
+                    <option value="મોરબી">મોરબી</option>
+                    <option value="નર્મદા">નર્મદા</option>
+                    <option value="નવસારી">નવસારી</option>
+                    <option value="પંચમહાલ">પંચમહાલ</option>
+                    <option value="પાટણ">પાટણ</option>
+                    <option value="પોરબંદર">પોરબંદર</option>
+                    <option value="રાજકોટ">રાજકોટ</option>
+                    <option value="સાબરકાંઠા">સાબરકાંઠા</option>
+                    <option value="સુરત">સુરત</option>
+                    <option value="સુરેન્દ્રનગર">સુરેન્દ્રનગર</option>
+                    <option value="તાપી">તાપી</option>
+                    <option value="વડોદરા">વડોદરા</option>
+                    <option value="વલસાડ">વલસાડ</option>
+                </select>
+            </div>
+
+            <div class="experts-grid">
+                <div class="expert-card">
+                    <div class="expert-title"><span class="expert-badge">1</span> તજજ્ઞ 1 ની વિગત</div>
+                    <div class="input-row">
+                        <div>
+                            <div class="sub-label">નામ (ફક્ત અંગ્રેજીમાં / In English)</div>
+                            <input type="text" id="exp1Name" placeholder="Expert 1 Full Name (In English)" oninput="this.value = this.value.replace(/[^A-Za-z .]/g, '')">
+                        </div>
+                        <div>
+                            <div class="sub-label">મોબાઇલ નંબર</div>
+                            <input type="tel" id="exp1Mobile" maxlength="10" placeholder="10 અંકનો મોબાઇલ નંબર" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <div class="expert-title"><span class="expert-badge">2</span> તજજ્ઞ 2 ની વિગત</div>
+                    <div class="input-row">
+                        <div>
+                            <div class="sub-label">નામ (ફક્ત અંગ્રેજીમાં / In English)</div>
+                            <input type="text" id="exp2Name" placeholder="Expert 2 Full Name (In English)" oninput="this.value = this.value.replace(/[^A-Za-z .]/g, '')">
+                        </div>
+                        <div>
+                            <div class="sub-label">મોબાઇલ નંબર</div>
+                            <input type="tel" id="exp2Mobile" maxlength="10" placeholder="10 અંકનો મોબાઇલ નંબર" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <div class="expert-title"><span class="expert-badge">3</span> તજજ્ઞ 3 ની વિગત</div>
+                    <div class="input-row">
+                        <div>
+                            <div class="sub-label">નામ (ફક્ત અંગ્રેજીમાં / In English)</div>
+                            <input type="text" id="exp3Name" placeholder="Expert 3 Full Name (In English)" oninput="this.value = this.value.replace(/[^A-Za-z .]/g, '')">
+                        </div>
+                        <div>
+                            <div class="sub-label">મોબાઇલ નંબર</div>
+                            <input type="tel" id="exp3Mobile" maxlength="10" placeholder="10 અંકનો મોબાઇલ નંબર" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn" onclick="goToDay1()">
+                    આગળ વધો <span>&#10140;</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- સ્ક્રીન 2: સમય-પત્રક (દિવસ 1) -->
+        <div id="screen2" class="content screen">
+            <div class="schedule-heading-box">
+                <h2>સમય-પત્રક</h2>
+                <div class="day-badge">દિવસ 1</div>
+            </div>
+
+            <div class="district-bar">
+                <span id="day1District">જિલ્લો: -</span>
+                <span>કુલ દિવસ: 2 દિવસનું આયોજન</span>
+            </div>
+            <div class="hint-bar">&#9989; એક સત્રમાં <strong>એક કરતાં વધારે તજજ્ઞ</strong> પસંદ કરવા માટે ચેકબોક્સ પર ક્લિક કરો.</div>
+
+            <div class="table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>સત્ર</th>
+                            <th>સમય</th>
+                            <th>સત્રનું શીર્ષક</th>
+                            <th>તજજ્ઞના નામ (એકથી વધુ પસંદ કરો)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2" class="session-cell">સત્ર 1</td>
+                            <td class="time-cell">30 મિનિટ</td>
+                            <td class="title-cell">પ્રિ ટેસ્ટ</td>
+                            <td class="expert-check-cell">
+                                <div id="d1_s1_p1_expert" class="checkbox-group" data-slot="d1_s1_p1_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">1 કલાક</td>
+                            <td class="title-cell">પરખની પ્રસ્તાવના અને ગુજરાતમાં પરખનું સ્થાન</td>
+                            <td class="expert-check-cell">
+                                <div id="d1_s1_p2_expert" class="checkbox-group" data-slot="d1_s1_p2_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2" class="session-cell">સત્ર 2</td>
+                            <td class="time-cell">15 મિનિટ</td>
+                            <td class="title-cell">અભ્યાસક્રમના ધ્યેય (CG) અને ક્ષમતા (C) ની સમજ</td>
+                            <td class="expert-check-cell">
+                                <div id="d1_s2_p1_expert" class="checkbox-group" data-slot="d1_s2_p1_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">1 કલાક 30 મિનિટ</td>
+                            <td class="title-cell">5E આધારિત પાઠ આયોજન: થિયરી અને પાઠ નિદર્શન</td>
+                            <td class="expert-check-cell">
+                                <div id="d1_s2_p2_expert" class="checkbox-group" data-slot="d1_s2_p2_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="session-cell">સત્ર 3</td>
+                            <td class="time-cell">1 કલાક 30 મિનિટ</td>
+                            <td class="title-cell">તાલીમાર્થી દ્વારા મોડ્યુલમાં આપેલ અપૂર્ણ પાઠ આયોજનને પૂર્ણ કરવું અને નવા પાઠ આયોજનની રચના કરવી.</td>
+                            <td class="expert-check-cell">
+                                <div id="d1_s3_p1_expert" class="checkbox-group" data-slot="d1_s3_p1_expert"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="showScreen('screen1')">
+                    &#8592; પાછા જાઓ
+                </button>
+                <button class="btn" onclick="goToDay2()">
+                    દિવસ 2 &#10140;
+                </button>
+            </div>
+        </div>
+
+        <!-- સ્ક્રીન 3: સમય-પત્રક (દિવસ 2) -->
+        <div id="screen3" class="content screen">
+            <div class="schedule-heading-box">
+                <h2>સમય-પત્રક</h2>
+                <div class="day-badge">દિવસ 2</div>
+            </div>
+
+            <div class="district-bar">
+                <span id="day2District">જિલ્લો: -</span>
+                <span>કુલ દિવસ: 2 દિવસનું આયોજન</span>
+            </div>
+            <div class="hint-bar">&#9989; એક સત્રમાં <strong>એક કરતાં વધારે તજજ્ઞ</strong> પસંદ કરવા માટે ચેકબોક્સ પર ક્લિક કરો.</div>
+
+            <div class="table-wrapper">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>સત્ર</th>
+                            <th>સમય</th>
+                            <th>સત્રનું શીર્ષક</th>
+                            <th>તજજ્ઞના નામ (એકથી વધુ પસંદ કરો)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="session-cell">સત્ર 1</td>
+                            <td class="time-cell">1 કલાક 30 મિનિટ</td>
+                            <td class="title-cell">NAS પ્રકારના પ્રશ્નોની લાક્ષણિકતા</td>
+                            <td class="expert-check-cell">
+                                <div id="d2_s1_p1_expert" class="checkbox-group" data-slot="d2_s1_p1_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2" class="session-cell">સત્ર 2</td>
+                            <td class="time-cell">1 કલાક 30 મિનિટ</td>
+                            <td class="title-cell">નમૂનારૂપ NAS પ્રકારના પ્રશ્નોની સમજ અને ચર્ચા</td>
+                            <td class="expert-check-cell">
+                                <div id="d2_s2_p1_expert" class="checkbox-group" data-slot="d2_s2_p1_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">1 કલાક</td>
+                            <td class="title-cell">પ્રશ્ન 21 થી 30 જે મોડ્યુલમાં અપૂર્ણ છે તેને પૂર્ણ કરાવવી અને ચર્ચા</td>
+                            <td class="expert-check-cell">
+                                <div id="d2_s2_p2_expert" class="checkbox-group" data-slot="d2_s2_p2_expert"></div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="session-cell">સત્ર 3</td>
+                            <td class="time-cell">1 કલાક</td>
+                            <td class="title-cell">NAS પ્રકારના પ્રશ્નોની રચના આપેલ ફોર્મેટ મુજબ કરાવવી</td>
+                            <td class="expert-check-cell">
+                                <div id="d2_s3_p1_expert" class="checkbox-group" data-slot="d2_s3_p1_expert"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="pdfStatus" class="status-msg"></div>
+
+            <div class="btn-container">
+                <button class="btn btn-secondary" onclick="showScreen('screen2')">
+                    &#8592; દિવસ 1 પર જાઓ
+                </button>
+                <button id="btnDownloadPdf" class="btn btn-pdf" onclick="handleDirectPdfDownload()">
+                    &#11015; PDF ડાઉનલોડ કરો
+                </button>
+                <button id="btnShareWhatsApp" class="btn btn-whatsapp" onclick="handleDirectPdfShare()">
+                    &#128228; WhatsApp પર PDF મોકલો
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ધોરણ 6 થી 8 ગણિત • પરખ પેડાગોજી આધારિત તાલીમ
+    </div>
+
+    <div id="printReport"></div>
+
+    <script>
+        let savedDistrict = "";
+        let savedExperts = [];
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToDay1() {
+            const district = document.getElementById('districtSelect').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            const experts = [
+                { label: 'તજજ્ઞ 1', name: document.getElementById('exp1Name').value.trim(), mobile: document.getElementById('exp1Mobile').value.trim() },
+                { label: 'તજજ્ઞ 2', name: document.getElementById('exp2Name').value.trim(), mobile: document.getElementById('exp2Mobile').value.trim() },
+                { label: 'તજજ્ઞ 3', name: document.getElementById('exp3Name').value.trim(), mobile: document.getElementById('exp3Mobile').value.trim() }
+            ];
+
+            if (!district) {
+                errorMsg.textContent = "કૃપા કરીને તમારો જિલ્લો પસંદ કરો.";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            const filledExperts = experts.filter(e => e.name !== "" || e.mobile !== "");
+            if (filledExperts.length === 0) {
+                errorMsg.textContent = "કૃપા કરીને ઓછામાં ઓછા એક તજજ્ઞનું નામ અને મોબાઇલ નંબર દાખલ કરો.";
+                errorMsg.style.display = "block";
+                return;
+            }
+
+            for (const e of filledExperts) {
+                if (e.name === "" || e.mobile.length !== 10) {
+                    errorMsg.textContent = `કૃપા કરીને ${e.label} નું પૂરું નામ અને 10 અંકનો સાચો મોબાઇલ નંબર દાખલ કરો.`;
+                    errorMsg.style.display = "block";
+                    return;
+                }
+            }
+
+            errorMsg.style.display = "none";
+            savedDistrict = district;
+            savedExperts = filledExperts;
+
+            document.getElementById('day1District').textContent = "જિલ્લો: " + savedDistrict;
+            document.getElementById('day2District').textContent = "જિલ્લો: " + savedDistrict;
+
+            populateExpertCheckboxes();
+            showScreen('screen2');
+        }
+
+        function populateExpertCheckboxes() {
+            const groups = document.querySelectorAll('.checkbox-group');
+            groups.forEach(group => {
+                const prevChecked = new Set(
+                    Array.from(group.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+                );
+                group.innerHTML = '';
+                savedExperts.forEach((e) => {
+                    const labelEl = document.createElement('label');
+                    labelEl.className = 'checkbox-item';
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.value = e.name;
+                    if (prevChecked.has(e.name)) cb.checked = true;
+                    const span = document.createElement('span');
+                    span.textContent = e.name;
+                    labelEl.appendChild(cb);
+                    labelEl.appendChild(span);
+                    group.appendChild(labelEl);
+                });
+            });
+        }
+
+        function getSelectedExperts(slotId) {
+            const group = document.getElementById(slotId);
+            if (!group) return "-";
+            const checked = Array.from(group.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value);
+            return checked.length > 0 ? checked.join(", ") : "-";
+        }
+
+        function goToDay2() {
+            showScreen('screen3');
+        }
+
+        function collectFormData() {
+            return {
+                district: savedDistrict,
+                experts: savedExperts.map(e => ({ name: e.name, mobile: e.mobile })),
+                day1: [
+                    { session: "સત્ર 1", time: "30 મિનિટ", title: "પ્રિ ટેસ્ટ", expert: getSelectedExperts('d1_s1_p1_expert') },
+                    { session: "સત્ર 1", time: "1 કલાક", title: "પરખની પ્રસ્તાવના અને ગુજરાતમાં પરખનું સ્થાન", expert: getSelectedExperts('d1_s1_p2_expert') },
+                    { session: "સત્ર 2", time: "15 મિનિટ", title: "અભ્યાસક્રમના ધ્યેય (CG) અને ક્ષમતા (C) ની સમજ", expert: getSelectedExperts('d1_s2_p1_expert') },
+                    { session: "સત્ર 2", time: "1 કલાક 30 મિનિટ", title: "5E આધારિત પાઠ આયોજન: થિયરી અને પાઠ નિદર્શન", expert: getSelectedExperts('d1_s2_p2_expert') },
+                    { session: "સત્ર 3", time: "1 કલાક 30 મિનિટ", title: "તાલીમાર્થી દ્વારા મોડ્યુલમાં આપેલ અપૂર્ણ પાઠ આયોજનને પૂર્ણ કરવું અને નવા પાઠ આયોજનની રચના કરવી.", expert: getSelectedExperts('d1_s3_p1_expert') }
+                ],
+                day2: [
+                    { session: "સત્ર 1", time: "1 કલાક 30 મિનિટ", title: "NAS પ્રકારના પ્રશ્નોની લાક્ષણિકતા", expert: getSelectedExperts('d2_s1_p1_expert') },
+                    { session: "સત્ર 2", time: "1 કલાક 30 મિનિટ", title: "નમૂનારૂપ NAS પ્રકારના પ્રશ્નોની સમજ અને ચર્ચા", expert: getSelectedExperts('d2_s2_p1_expert') },
+                    { session: "સત્ર 2", time: "1 કલાક", title: "પ્રશ્ન 21 થી 30 જે મોડ્યુલમાં અપૂર્ણ છે તેને પૂર્ણ કરાવવી અને ચર્ચા", expert: getSelectedExperts('d2_s2_p2_expert') },
+                    { session: "સત્ર 3", time: "1 કલાક", title: "NAS પ્રકારના પ્રશ્નોની રચના આપેલ ફોર્મેટ મુજબ કરાવવી", expert: getSelectedExperts('d2_s3_p1_expert') }
+                ]
+            };
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        // ============================================================
+        // 100% BUILT-IN PURE CANVAS -> 1-PAGE A4 PDF GENERATOR
+        // (Zero external libraries! Works completely offline & never
+        //  gives "html2canvas is not defined" error!)
+        // ============================================================
+        function wrapTextLines(ctx, text, maxWidth) {
+            const words = String(text).split(/\s+/);
+            const lines = [];
+            let current = "";
+            for (let i = 0; i < words.length; i++) {
+                const test = current ? current + " " + words[i] : words[i];
+                if (ctx.measureText(test).width > maxWidth && current) {
+                    lines.push(current);
+                    current = words[i];
+                } else {
+                    current = test;
+                }
+            }
+            if (current) lines.push(current);
+            return lines.length ? lines : [""];
+        }
+
+        function drawRoundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function renderReportToCanvas(data) {
+            // A4 aspect ratio at ~150 DPI (crisp text, small file size for WhatsApp)
+            const W = 1240;
+            const H = 1754;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            const fontFamily = "'Noto Sans Gujarati', 'Shruti', 'Segoe UI', Arial, sans-serif";
+
+            // White background
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, W, H);
+
+            // Outer blue frame
+            ctx.strokeStyle = "#1e3a8a";
+            ctx.lineWidth = 10;
+            ctx.strokeRect(24, 24, W - 48, H - 48);
+
+            const M = 56; // left/right margin inside frame
+            const CW = W - M * 2;
+            let y = 52;
+
+            // Header Banner Gradient
+            const grad = ctx.createLinearGradient(M, y, M + CW, y + 195);
+            grad.addColorStop(0, "#1e3a8a");
+            grad.addColorStop(0.55, "#2563eb");
+            grad.addColorStop(1, "#0f766e");
+            drawRoundRect(ctx, M, y, CW, 192, 18);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // Amber bottom accent bar
+            ctx.fillStyle = "#f59e0b";
+            ctx.fillRect(M, y + 182, CW, 10);
+
+            // Badge
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.font = `700 22px ${fontFamily}`;
+            const badgeText = "ગુજરાત શૈક્ષણિક સંશોધન અને તાલીમ પરિષદ (GCERT)";
+            const bw = ctx.measureText(badgeText).width + 44;
+            drawRoundRect(ctx, (W - bw) / 2, y + 20, bw, 40, 20);
+            ctx.fillStyle = "rgba(255,255,255,0.22)";
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(badgeText, W / 2, y + 40);
+
+            // Main Title
+            ctx.font = `800 38px ${fontFamily}`;
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText("ધોરણ 6 થી 8 ગણિત પરખ પેડાગોજી આધારિત તાલીમ", W / 2, y + 98);
+
+            // District & 2-day pills
+            const pill1 = `જિલ્લો: ${data.district}`;
+            const pill2 = "2 દિવસીય સમય-પત્રક";
+            ctx.font = `800 24px ${fontFamily}`;
+            const p1w = ctx.measureText(pill1).width + 40;
+            const p2w = ctx.measureText(pill2).width + 40;
+            const totalPW = p1w + 24 + p2w;
+            let px = (W - totalPW) / 2;
+
+            drawRoundRect(ctx, px, y + 130, p1w, 40, 20);
+            ctx.fillStyle = "#fef3c7";
+            ctx.fill();
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = "#92400e";
+            ctx.fillText(pill1, px + p1w / 2, y + 150);
+
+            px += p1w + 24;
+            drawRoundRect(ctx, px, y + 130, p2w, 40, 20);
+            ctx.fillStyle = "#ecfeff";
+            ctx.fill();
+            ctx.strokeStyle = "#2dd4bf";
+            ctx.stroke();
+            ctx.fillStyle = "#0f766e";
+            ctx.fillText(pill2, px + p2w / 2, y + 150);
+
+            y += 222;
+
+            function drawSectionHeading(title, bg, fg, accent) {
+                drawRoundRect(ctx, M, y, CW, 48, 8);
+                ctx.fillStyle = bg;
+                ctx.fill();
+                ctx.fillStyle = accent;
+                ctx.fillRect(M, y, 10, 48);
+                ctx.textAlign = "left";
+                ctx.font = `800 27px ${fontFamily}`;
+                ctx.fillStyle = fg;
+                ctx.fillText(title, M + 26, y + 25);
+                y += 58;
+            }
+
+            // Section 1: Experts
+            drawSectionHeading("તજજ્ઞોની વિગત", "#ccfbf1", "#065f46", "#0d9488");
+            const expCols = [
+                { w: 110, align: "center", label: "ક્રમ" },
+                { w: 668, align: "left", label: "તજજ્ઞનું નામ" },
+                { w: 350, align: "left", label: "મોબાઇલ નંબર" }
+            ];
+            let x = M;
+            ctx.fillStyle = "#0f766e";
+            ctx.fillRect(M, y, CW, 44);
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 2;
+            ctx.font = `800 23px ${fontFamily}`;
+            ctx.fillStyle = "#ffffff";
+            for (const c of expCols) {
+                ctx.strokeRect(x, y, c.w, 44);
+                ctx.textAlign = c.align;
+                ctx.fillText(c.label, c.align === "center" ? x + c.w / 2 : x + 16, y + 23);
+                x += c.w;
+            }
+            y += 44;
+
+            data.experts.forEach((exp, idx) => {
+                const rh = 46;
+                ctx.fillStyle = idx % 2 === 1 ? "#f8fafc" : "#ffffff";
+                ctx.fillRect(M, y, CW, rh);
+                let cx = M;
+                const vals = [String(idx + 1), exp.name, exp.mobile];
+                ctx.font = `700 22px ${fontFamily}`;
+                expCols.forEach((c, ci) => {
+                    ctx.strokeStyle = "#cbd5e1";
+                    ctx.strokeRect(cx, y, c.w, rh);
+                    ctx.fillStyle = "#0f172a";
+                    ctx.textAlign = c.align;
+                    ctx.fillText(vals[ci], c.align === "center" ? cx + c.w / 2 : cx + 16, y + rh / 2 + 1);
+                    cx += c.w;
+                });
+                y += rh;
+            });
+
+            y += 28;
+
+            // Helper for Day 1 / Day 2 tables
+            function drawScheduleTable(title, secBg, secFg, secAccent, thBg, sessionColor, rows) {
+                drawSectionHeading(title, secBg, secFg, secAccent);
+                const cols = [
+                    { w: 120, align: "center", label: "સત્ર" },
+                    { w: 208, align: "left", label: "સમય" },
+                    { w: 460, align: "left", label: "સત્રનું શીર્ષક" },
+                    { w: 340, align: "left", label: "તજજ્ઞના નામ" }
+                ];
+                let hx = M;
+                ctx.fillStyle = thBg;
+                ctx.fillRect(M, y, CW, 44);
+                ctx.font = `800 22px ${fontFamily}`;
+                ctx.fillStyle = "#ffffff";
+                for (const c of cols) {
+                    ctx.strokeStyle = "#cbd5e1";
+                    ctx.strokeRect(hx, y, c.w, 44);
+                    ctx.textAlign = c.align;
+                    ctx.fillText(c.label, c.align === "center" ? hx + c.w / 2 : hx + 14, y + 23);
+                    hx += c.w;
+                }
+                y += 44;
+
+                rows.forEach((r, idx) => {
+                    ctx.font = `600 20px ${fontFamily}`;
+                    const titleLines = wrapTextLines(ctx, r.title, cols[2].w - 28);
+                    ctx.font = `700 20px ${fontFamily}`;
+                    const expLines = wrapTextLines(ctx, r.expert, cols[3].w - 28);
+                    const lineCount = Math.max(titleLines.length, expLines.length, 1);
+                    const rh = Math.max(58, lineCount * 28 + 22);
+
+                    ctx.fillStyle = idx % 2 === 1 ? "#f8fafc" : "#ffffff";
+                    ctx.fillRect(M, y, CW, rh);
+
+                    let cx = M;
+                    // Col 0: Session
+                    ctx.strokeStyle = "#cbd5e1";
+                    ctx.strokeRect(cx, y, cols[0].w, rh);
+                    ctx.font = `800 22px ${fontFamily}`;
+                    ctx.fillStyle = sessionColor;
+                    ctx.textAlign = "center";
+                    ctx.fillText(r.session, cx + cols[0].w / 2, y + rh / 2 + 1);
+                    cx += cols[0].w;
+
+                    // Col 1: Time
+                    ctx.strokeRect(cx, y, cols[1].w, rh);
+                    ctx.font = `700 20px ${fontFamily}`;
+                    ctx.fillStyle = "#1e293b";
+                    ctx.textAlign = "left";
+                    ctx.fillText(r.time, cx + 14, y + rh / 2 + 1);
+                    cx += cols[1].w;
+
+                    // Col 2: Title
+                    ctx.strokeRect(cx, y, cols[2].w, rh);
+                    ctx.font = `600 20px ${fontFamily}`;
+                    ctx.fillStyle = "#0f172a";
+                    const tStart = y + rh / 2 - ((titleLines.length - 1) * 27) / 2 + 1;
+                    titleLines.forEach((ln, li) => {
+                        ctx.fillText(ln, cx + 14, tStart + li * 27);
+                    });
+                    cx += cols[2].w;
+
+                    // Col 3: Experts
+                    ctx.strokeRect(cx, y, cols[3].w, rh);
+                    ctx.font = `700 20px ${fontFamily}`;
+                    ctx.fillStyle = "#0f172a";
+                    const eStart = y + rh / 2 - ((expLines.length - 1) * 27) / 2 + 1;
+                    expLines.forEach((ln, li) => {
+                        ctx.fillText(ln, cx + 14, eStart + li * 27);
+                    });
+
+                    y += rh;
+                });
+            }
+
+            drawScheduleTable("સમય-પત્રક — દિવસ 1", "#dbeafe", "#1e3a8a", "#1d4ed8", "#1d4ed8", "#1d4ed8", data.day1);
+            y += 28;
+            drawScheduleTable("સમય-પત્રક — દિવસ 2", "#fef3c7", "#92400e", "#d97706", "#b45309", "#b45309", data.day2);
+
+            // Footer bar at bottom of A4 page
+            const fy = H - 96;
+            drawRoundRect(ctx, M, fy, CW, 48, 8);
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fill();
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([8, 6]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            ctx.font = `700 20px ${fontFamily}`;
+            ctx.fillStyle = "#334155";
+            ctx.textAlign = "left";
+            ctx.fillText("પરખ પેડાગોજી આધારિત ગણિત તાલીમ • GCERT", M + 18, fy + 25);
+            ctx.textAlign = "right";
+            ctx.fillText("તારીખ: " + new Date().toLocaleDateString('gu-IN'), M + CW - 18, fy + 25);
+
+            return canvas;
+        }
+
+        // Convert JPEG bytes into a valid 1-page A4 PDF Blob (pure JS, no libraries!)
+        function createPdfBlobFromCanvas(canvas) {
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+            const base64 = dataUrl.split(',')[1];
+            const binaryStr = atob(base64);
+            const imgLen = binaryStr.length;
+            const imgBytes = new Uint8Array(imgLen);
+            for (let i = 0; i < imgLen; i++) {
+                imgBytes[i] = binaryStr.charCodeAt(i);
+            }
+
+            const imgW = canvas.width;
+            const imgH = canvas.height;
+            const pdfW = 595.28; // A4 width in pt
+            const pdfH = 841.89; // A4 height in pt
+
+            const encoder = new TextEncoder();
+            const chunks = [];
+            const offsets = [];
+            let currentOffset = 0;
+
+            function pushStr(str) {
+                const b = encoder.encode(str);
+                chunks.push(b);
+                currentOffset += b.length;
+            }
+            function pushBytes(b) {
+                chunks.push(b);
+                currentOffset += b.length;
+            }
+            function startObj(id) {
+                offsets[id] = currentOffset;
+                pushStr(`${id} 0 obj\n`);
+            }
+            function endObj() {
+                pushStr(`\nendobj\n`);
+            }
+
+            pushStr("%PDF-1.3\n");
+
+            startObj(1);
+            pushStr("<< /Type /Catalog /Pages 2 0 R >>");
+            endObj();
+
+            startObj(2);
+            pushStr("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+            endObj();
+
+            startObj(3);
+            pushStr(`<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 4 0 R >> >> /MediaBox [0 0 ${pdfW.toFixed(2)} ${pdfH.toFixed(2)}] /Contents 5 0 R >>`);
+            endObj();
+
+            startObj(4);
+            pushStr(`<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgLen} >>\nstream\n`);
+            pushBytes(imgBytes);
+            pushStr("\nendstream");
+            endObj();
+
+            const contentStream = `q\n${pdfW.toFixed(2)} 0 0 ${pdfH.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
+            startObj(5);
+            pushStr(`<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream`);
+            endObj();
+
+            const xrefOffset = currentOffset;
+            pushStr("xref\n0 6\n");
+            pushStr("0000000000 65535 f \n");
+            for (let i = 1; i <= 5; i++) {
+                pushStr(String(offsets[i]).padStart(10, '0') + " 00000 n \n");
+            }
+            pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+
+            return new Blob(chunks, { type: "application/pdf" });
+        }
+
+        function buildPdfFile() {
+            const data = collectFormData();
+            const canvas = renderReportToCanvas(data);
+            const blob = createPdfBlobFromCanvas(canvas);
+            const safeDistrict = data.district.replace(/[\\/:*?"<>|]/g, "_");
+            const fileName = `${safeDistrict}_પરખ_તાલીમ_સમયપત્રક.pdf`;
+            return { blob, fileName, data };
+        }
+
+        function triggerBlobDownload(blob, fileName) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+        }
+
+        function setStatus(type, htmlText) {
+            const el = document.getElementById('pdfStatus');
+            el.className = "status-msg " + type;
+            el.innerHTML = htmlText;
+        }
+
+        function handleDirectPdfDownload() {
+            const btn = document.getElementById('btnDownloadPdf');
+            btn.disabled = true;
+            setStatus("info", "1-પેજ રંગીન PDF બની રહી છે...");
+            setTimeout(() => {
+                try {
+                    const { blob, fileName } = buildPdfFile();
+                    triggerBlobDownload(blob, fileName);
+                    setStatus("success", `&#9989; <strong>${escapeHtml(fileName)}</strong> સીધી ડાઉનલોડ થઈ ગઈ છે!`);
+                } catch (err) {
+                    setStatus("error", "PDF બનાવવામાં ભૂલ આવી: " + escapeHtml(err.message || err));
+                } finally {
+                    btn.disabled = false;
+                }
+            }, 60);
+        }
+
+        async function handleDirectPdfShare() {
+            const btn = document.getElementById('btnShareWhatsApp');
+            btn.disabled = true;
+            setStatus("info", "WhatsApp પર મોકલવા માટે PDF તૈયાર થઈ રહી છે...");
+            try {
+                const { blob, fileName, data } = buildPdfFile();
+                const file = new File([blob], fileName, { type: "application/pdf" });
+
+                // Android / iOS મોબાઇલમાં સીધી PDF ફાઇલ WhatsApp પર શેર કરવા માટે Web Share API
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: "પરખ તાલીમ સમય-પત્રક",
+                        text: `ધોરણ 6 થી 8 ગણિત પરખ પેડાગોજી આધારિત તાલીમ - જિલ્લો: ${data.district}`,
+                        files: [file]
+                    });
+                    setStatus("success", "&#9989; PDF સફળતાપૂર્વક શેર થઈ ગઈ છે!");
+                } else {
+                    // જો ડેસ્કટોપ બ્રાઉઝર હોય તો PDF સીધી ડાઉનલોડ કરીને WhatsApp વેબ ખોલે
+                    triggerBlobDownload(blob, fileName);
+                    const lines = [
+                        `*ધોરણ 6 થી 8 ગણિત પરખ પેડાગોજી આધારિત તાલીમ*`,
+                        `*જિલ્લો:* ${data.district}`,
+                        `(ડાઉનલોડ થયેલી PDF ફાઇલ: ${fileName} અહીં અટેચ કરો)`
+                    ];
+                    window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+                    setStatus("success", `&#9989; <strong>${escapeHtml(fileName)}</strong> ડાઉનલોડ થઈ ગઈ છે અને WhatsApp ખુલી ગયું છે. કમ્પ્યુટર બ્રાઉઝરમાંથી WhatsApp માં ફાઇલ અટેચ કરો.`);
+                }
+            } catch (err) {
+                if (err && err.name === "AbortError") {
+                    setStatus("info", "શેર કરવાનું રદ કર્યું.");
+                } else {
+                    setStatus("error", "શેર કરવામાં ભૂલ આવી: " + escapeHtml(err.message || err));
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
